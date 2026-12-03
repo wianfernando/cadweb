@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+
+{% block titulo_conteudo  %} Formulário de Categoria {% endblock %}
+
+
+{% block conteudo  %}  
+
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <button onclick="location='{% url "categoria" %}'" class="btn btn-secondary">Voltar</button>
+</form>
+
+
+{% endblock %}
