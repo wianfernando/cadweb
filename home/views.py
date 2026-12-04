@@ -52,3 +52,30 @@ def editar_categoria(request, id):
     return render(request, 'categoria/formulario.html', {'form': form})
 
 
+def remover_categoria(request, id):
+    try:
+        categoria = Categoria.objects.get(pk=id)
+    except Categoria.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('categoria')
+
+    if request.method == 'POST':
+        categoria.delete()
+        messages.success(request, 'Registro excluído com sucesso!')
+
+    return redirect('categoria')
+
+
+
+def detalhes_categoria(request, id):
+    try:
+        categoria = Categoria.objects.get(pk=id)
+    except Categoria.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('categoria')
+
+    contexto = {
+        'categoria': categoria,
+    }
+    return render(request, 'categoria/detalhes.html', contexto)
+
