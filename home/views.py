@@ -79,3 +79,49 @@ def detalhes_categoria(request, id):
     }
     return render(request, 'categoria/detalhes.html', contexto)
 
+############################# VIEWS PARA CLIENTE ############################
+
+def cliente(request):
+    contexto = {
+        'lista': Cliente.objects.all().order_by('-id'),
+    }
+    return render(request, 'cliente/lista.html',contexto)
+
+
+def form_cliente(request):
+    if request.method == 'POST':
+        form = ClienteForm(request.POST)
+        if form.is_valid():
+            cliente = form.save()
+            messages.success(request, "Operação realizada com sucesso!")
+            return redirect('cliente')
+    else:
+        form = ClienteForm()
+    return render(request, 'cliente/form.html', {'form': form})
+
+def editar_cliente(request, id):
+    try:
+        cliente = Cliente.objects.get(pk=id)
+        expect Cliente.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('cliente')
+
+    if request.method == 'POST':
+        form = ClienteForm(request.POST, instance=cliente)
+        if form.is_valid():
+            cliente = form.save()
+            lista = []
+            lista.append(cliente)
+            return render(request, 'cliente/lista.html', {'lista': lista})
+            else:
+                form = ClienteForm(instance=cliente)
+    return render(request, 'cliente/form.html', {'form': form})
+
+    def remover_cliente(request, id):
+        try:
+            cliente = Cliente.objects.get(pk=id)
+        expect Cliente.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('cliente')
+        cliente.delete()
+        return redirect('cliente')
