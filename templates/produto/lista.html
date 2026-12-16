@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block titulo_conteudo %} Listagem de Produtos {% endblock %}
+
+{% block conteudo %}
+
+<div class="barrabotoes">
+
+    <a href="{% url 'form_produto' %}" class="btn btn-primary btn-sm"> Inserir Novo </a>
+    <a href="{% url 'produto' %}" class="btn btn-primary btn-sm"> Recarregar </a>
+
+</div>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Preço(R$)</th>
+            <th>Categoria</th>
+            <th>Qtde</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for produto in lista %}
+        <tr>
+            <td>{{ produto.id }}</td>
+            <td>{{ produto.nome }}</td>
+            <td>{{ produto.preco }}</td>
+            <td>{{ produto.categoria }}</td>
+            <td>{{ produto.estoque.qtde }}</td>
+
+            <td>
+                <a href="{% url 'detalhes_produto' produto.id %}" class="btn btn-info btn-sm">Detalhes</a>
+                <a href="{% url 'ajustar_estoque' produto.id %}" class="btn btn-secondary btn-sm">Estoque</a>
+                <a href="{% url 'editar_produto' produto.id %}" class="btn btn-warning btn-sm">Editar</a>
+
+                <form method="post" action="{% url 'remover_produto' produto.id %}" style="display:inline;">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Tem certeza que deseja remover este registro?');"> Remover </button>
+
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+
+{% endblock %}
+

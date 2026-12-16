@@ -15,5 +15,19 @@ urlpatterns = [
     path('cliente/form/', views.form_cliente, name='form_cliente'),
     path('cliente/editar/<int:id>/', views.editar_cliente, name='editar_cliente'),
     path('cliente/remover/<int:id>/', views.remover_cliente, name='remover_cliente'),
-]
 
+    ############################ PRODUTO ############################
+
+    path('produto/', views.produto, name='produto'),
+    path('produto/form/', views.form_produto, name='form_produto'),
+    path('produto/editar/<int:id>/', views.editar_produto, name='editar_produto'),
+    path('produto/detalhes/<int:id>/', views.detalhes_produto, name='detalhes_produto'),
+    path('produto/remover/<int:id>/', views.remover_produto, name='remover_produto'),
+    path('produto/estoque/<int:id>/', views.ajustar_estoque, name='ajustar_estoque'),
+
+
+    ############################ TESTE ############################
+    path('teste1/', views.teste1, name='teste1'),
+    path('teste2/', views.teste2, name='teste2'),
+    path('buscar_dados/<str:app_modelo>/',views.buscar_dados, name='buscar_dados'),
+]
